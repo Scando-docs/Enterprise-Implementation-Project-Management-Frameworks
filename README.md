@@ -1,60 +1,47 @@
-# Enterprise-Implementation-Project-Management-Frameworks
+# Enterprise Implementation Project Management Frameworks
 
-A set of professional, responsive, and standalone HTML frameworks designed for enterprise software implementations (such as ERP, CRM, and digital transformation projects).
+A set of professional, bilingual (English / Arabic), responsive HTML governance frameworks designed for enterprise software implementations (such as ERP, CRM, and digital transformation projects).
 
 These frameworks replace static project charter appendices with dynamic, actionable, and visually polished operational guides that can be directly linked from any master project charter.
 
-🚀 Purpose of the Repository
+## Purpose of the Repository
 
 In complex enterprise deployments, standard project charters often contain vague governance sections (Issue, Risk, and Change Management) that lack actionable SLAs, clear escalation paths, and operational workflows.
 
-The purpose of this repository is to provide modular, generic, and industry-standard frameworks that ensure:
+This repository provides modular, vendor-agnostic frameworks that ensure:
 
-Predictable Delivery: Strict SLAs for issue response and resolution prevent roadblocks during high-stakes phases like Data Migration and User Acceptance Testing (UAT).
+- **Controlled Scope:** A formalized 6-step Change Request (CR) workflow prevents scope creep by enforcing 5-working-day technical impact assessments, written client approvals, and baseline updates.
+- **Predictable Delivery:** Strict SLAs across 4 priority tiers (`Critical`, `High`, `Medium`, `Low`) and a time-based escalation matrix prevent roadblocks during high-stakes phases such as Data Migration and User Acceptance Testing (UAT).
+- **Proactive Oversight:** A continuous 4-phase Risk Management Lifecycle, interactive 3×3 Probability × Impact Matrix, and clear response strategies (`Avoid`, `Mitigate`, `Transfer`, `Accept`) ensure risks are addressed before turning into project-halting issues.
 
-Controlled Scope: A formalized Change Request (CR) workflow prevents scope creep by enforcing impact assessments, budget approvals, and baseline updates.
+## Repository Structure
 
-Proactive Oversight: A structured Risk Management Matrix and continuous lifecycle ensure risks are identified, assessed, and mitigated before turning into project-halting issues.
+| File | Description |
+| :--- | :--- |
+| `index.html` | Bilingual landing hub linking all governance frameworks with shared navigation. |
+| `change_management_framework.html` | 6-step Change Execution Workflow, 5-day technical SLA, and an **Interactive Change Request (CR) Email Builder** with copy-to-clipboard and `mailto:` support. |
+| `issue_management_framework.html` | Priority & SLA table, 5-stage Issue Lifecycle, Escalation Matrix, Roles & Responsibilities, Scenarios, and an **Interactive Issue Report Builder** with auto-calculated SLA targets. |
+| `risk_management_framework.html` | 4-phase Risk Lifecycle, **Interactive 3×3 Probability × Impact Matrix & Exposure Calculator**, Response Strategies, and Real-World Scenarios. |
+| `language.js` / `language.css` | Shared EN/AR bilingual switcher with RTL/LTR support, `localStorage` persistence, shared navigation, accessibility focus styles, and print-to-PDF optimization. |
+| `Scando.png` | Brand logo displayed in the shared site navigation. |
 
-📁 Repository Structure
+## How to Reference in Your Project Charter
 
-The repository consists of three self-contained HTML files, each featuring a polished user interface, responsive CSS, and print-to-PDF optimization:
+Instead of cluttering your master Project Charter with lengthy governance appendices, link directly to the hosted hub or individual framework pages:
 
-change-management.html
-
-Purpose: Governs scope changes, budget adjustments, and timeline modifications.
-
-Key Feature: Includes the complete Change Execution Workflow (featuring 5-day technical SLAs, client PM/Sponsor financial sign-off via email, and project manager baseline updates) along with a built-in, copy-pasteable Change Request Email Form Template.
-
-issue-management.html
-
-Purpose: Standardizes the identification, prioritization, assignment, and resolution of real-time project roadblocks.
-
-Key Feature: Contains a comprehensive Priority Matrix (Critical, High, Medium, Low) with explicit response and resolution targets, a 5-stage lifecycle workflow, and a time-based escalation matrix.
-
-risk-management.html
-
-Purpose: Outlines the continuous monitoring and mitigation of uncertain future events that could impact project objectives.
-
-Key Feature: Features a 4-phase risk lifecycle, a Probability × Impact Assessment Matrix, and concrete risk response strategies (Avoid, Mitigate, Transfer, Accept).
-
-🛠️ How to Use in Your Project Charter
-
-Instead of cluttering your master Project Charter with lengthy text blocks for governance, you can reference these standalone URLs directly:
-
+```markdown
 ### Project Governance & Methodologies
-For standard operating procedures regarding project execution, please refer to the following centralized frameworks:
-- **Change Control & Scope Management:** [View Framework](https://your-github-username.github.io/your-repo/change-management.html)
-- **Issue Resolution & SLAs:** [View Framework](https://your-github-username.github.io/your-repo/issue-management.html)
-- **Risk Identification & Assessment:** [View Framework](https://your-github-username.github.io/your-repo/risk-management.html)
+For standard operating procedures regarding project execution, please refer to the centralized frameworks:
+- **Governance Hub:** [View Frameworks](https://your-github-username.github.io/Enterprise-Implementation-Project-Management-Frameworks/index.html)
+- **Change Control & Scope Management:** [View Framework](https://your-github-username.github.io/Enterprise-Implementation-Project-Management-Frameworks/change_management_framework.html)
+- **Issue Resolution & SLAs:** [View Framework](https://your-github-username.github.io/Enterprise-Implementation-Project-Management-Frameworks/issue_management_framework.html)
+- **Risk Identification & Assessment:** [View Framework](https://your-github-username.github.io/Enterprise-Implementation-Project-Management-Frameworks/risk_management_framework.html)
+```
 
+## Key Technical Features
 
-✨ Key Technical Features
-
-Single-File Architecture: Each framework is entirely self-contained within a single HTML file (HTML + embedded responsive CSS + JavaScript for interactive elements like copy-to-clipboard buttons).
-
-Responsive Design: Optimized for seamless viewing on desktop monitors, tablets, and mobile devices.
-
-Print-Optimized: Built with native @media print rules, ensuring they convert cleanly into professional PDF documents for executive steering committees.
-
-Vendor & Product Agnostic: Generic terminology allows them to be utilized across ERP, software development, cloud migration, and infrastructure projects.
+- **Bilingual (English & Arabic):** Instant EN/AR switching with automatic `dir="rtl"`/`dir="ltr"` layout adaptation and persisted preference.
+- **Interactive Operational Templates:** Built-in CR Email Builder and Issue Report Builder (with clipboard copy + `mailto:` launch), plus an interactive Risk Exposure Calculator.
+- **Accessible & Responsive:** Semantic landmarks, skip-to-content navigation, WCAG AA contrast badges, keyboard focus rings, and mobile-friendly layouts.
+- **Print-to-PDF Optimized:** Dedicated `@media print` rules (and a **Print / Save PDF** button) strip navigation and interactive form controls so executive steering committees get clean PDF handouts.
+- **Zero External Dependencies:** Pure HTML, CSS, and vanilla JavaScript — runs directly from any static host or local file browser.

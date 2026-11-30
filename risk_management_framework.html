@@ -10,6 +10,7 @@
         :root {
             --primary: #0f172a; /* Slate 900 */
             --secondary: #475569; /* Slate 600 */
+            --nav-accent: #3b82f6;
             --accent: #3b82f6; /* Blue */
             --bg-main: #f8fafc;
             --bg-card: #ffffff;
@@ -17,62 +18,65 @@
             --risk-low: #86efac;
             --risk-med: #fde047;
             --risk-high: #fca5a5;
-            --risk-critical: #ef4444;
+            --risk-critical: #dc2626;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, sans-serif; }
-        body { background-color: var(--bg-main); color: var(--primary); line-height: 1.6; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-main); color: var(--primary); line-height: 1.6; font-family: Inter, -apple-system, "Segoe UI", sans-serif; }
         .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
 
-        .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 18px; margin-bottom: 2rem; background: white; border: 1px solid var(--border); border-radius: 8px; }
-        .brand img { display: block; width: 220px; max-width: 40vw; height: auto; }
-        .nav-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
-        .nav-links a { color: var(--primary); font-weight: 700; text-decoration: none; direction: rtl; font-family: Tahoma, Arial, sans-serif; }
-        .nav-links a:hover { color: var(--accent); text-decoration: underline; }
-        @media (max-width: 768px) { .site-nav { align-items: flex-start; flex-direction: column; } .nav-links { gap: 8px 16px; } }
-        
-        header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 3rem 2rem; border-radius: 12px; margin-bottom: 2rem; }
-        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-        header p { font-size: 1.1rem; opacity: 0.9; }
+        header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 2.75rem 2rem; border-radius: 12px; margin-bottom: 2rem; }
+        header h1 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); margin-bottom: 0.5rem; }
+        header p { font-size: 1.1rem; opacity: 0.92; }
 
         .card { background: var(--bg-card); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; border: 1px solid var(--border); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .card h2 { color: var(--accent); margin-bottom: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+        .card h2 { color: var(--accent); margin-bottom: 1.25rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
 
-        .matrix-table { width: 100%; border-collapse: collapse; text-align: center; margin-top: 1rem; }
-        .matrix-table th, .matrix-table td { border: 1px solid var(--border); padding: 1.5rem; }
-        .matrix-table th { background: #f1f5f9; }
-        
+        .matrix-table { width: 100%; border-collapse: collapse; text-align: center; margin-top: 0.5rem; }
+        .matrix-table th, .matrix-table td { border: 1px solid var(--border); padding: 0.65rem; }
+        .matrix-table th { background: #f1f5f9; padding: 1rem; }
+
+        .scenarios-table { width: 100%; border-collapse: collapse; text-align: left; margin-top: 1rem; }
+        .scenarios-table th, .scenarios-table td { padding: 1rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+        .scenarios-table thead th { background: #f8fafc; color: var(--primary); border-bottom: 2px solid var(--border); font-weight: 700; }
+        .scenarios-table tbody tr:last-child td { border-bottom: 0; }
+        .scenarios-table tbody tr:hover { background: #f8fafc; }
+
+        .exposure-badge { display: inline-block; padding: 0.25rem 0.6rem; border-radius: 4px; font-size: 0.9rem; white-space: nowrap; }
+
         .bg-low { background-color: var(--risk-low); color: #064e3b; font-weight: bold; }
         .bg-med { background-color: var(--risk-med); color: #854d0e; font-weight: bold; }
         .bg-high { background-color: var(--risk-high); color: #7f1d1d; font-weight: bold; }
         .bg-critical { background-color: var(--risk-critical); color: white; font-weight: bold; }
 
-        .strategy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+        .strategy-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
         .strategy-card { border: 1px solid var(--border); padding: 1.5rem; border-radius: 8px; background: #f8fafc; }
         .strategy-card h3 { color: var(--primary); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.5rem; }
 
-        .lifecycle { display: flex; justify-content: space-between; flex-wrap: wrap; margin-top: 1rem; position: relative; }
+        .lifecycle { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; position: relative; }
         .lifecycle::before { content: ''; position: absolute; top: 50%; left: 0; right: 0; height: 2px; background: var(--border); z-index: 1; }
-        .phase { background: white; border: 2px solid var(--accent); border-radius: 50%; width: 120px; height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; font-weight: bold; text-align: center; font-size: 0.9rem; padding: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .phase { background: white; border: 2px solid var(--accent); border-radius: 50%; width: 136px; height: 136px; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 2; font-weight: bold; text-align: center; font-size: 0.9rem; padding: 1rem; box-shadow: 0 4px 6px rgba(0,0,0,0.08); }
 
         @media (max-width: 768px) {
+            .container { padding: 1rem; }
             .lifecycle { flex-direction: column; align-items: center; gap: 1rem; }
             .lifecycle::before { display: none; }
         }
-
-        @media print { body { background: white; } .container { padding: 0; } header { background: white; color: black; } .card { border: none; box-shadow: none; break-inside: avoid; } }
     </style>
 </head>
 <body data-page="risk">
+    <a class="skip-link" href="#main-content" data-en="Skip to main content" data-ar="تخطي إلى المحتوى الرئيسي">Skip to main content</a>
     <div class="container">
         <nav class="site-nav" aria-label="Main navigation">
-            <a class="brand" href="index.html" aria-label="Scando Integrated Solutions"><img src="Scando.png" alt="Scando Integrated Solutions"></a>
+            <a class="brand" href="index.html" aria-label="Scando Integrated Solutions" data-en-aria="Scando Integrated Solutions" data-ar-aria="سكاندو للحلول المتكاملة">
+                <img src="Scando.png" alt="Scando Integrated Solutions" data-en-alt="Scando Integrated Solutions" data-ar-alt="سكاندو للحلول المتكاملة">
+            </a>
             <div class="site-nav-controls">
                 <div class="nav-links">
                     <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
                     <a href="change_management_framework.html" data-en="Change Management" data-ar="إدارة التغيير">Change Management</a>
                     <a href="issue_management_framework.html" data-en="Issue Management" data-ar="إدارة المشكلات">Issue Management</a>
-                    <a href="risk_management_framework.html" data-en="Risk Management" data-ar="إدارة المخاطر">Risk Management</a>
+                    <a href="risk_management_framework.html" aria-current="page" data-en="Risk Management" data-ar="إدارة المخاطر">Risk Management</a>
                 </div>
                 <div class="language-switch" role="group" aria-label="Language">
                     <button type="button" data-language="en" aria-pressed="true">EN</button>
@@ -80,117 +84,321 @@
                 </div>
             </div>
         </nav>
+
         <header>
-            <h1>Risk Management Framework</h1>
-            <p>Proactive Identification and Mitigation | Standard Implementation Methodology</p>
+            <div class="header-bar">
+                <div class="header-copy">
+                    <h1>Risk Management Framework</h1>
+                    <p>Proactive Identification and Mitigation | Standard Implementation Methodology</p>
+                </div>
+                <button type="button" class="print-btn" onclick="window.print()" data-en="🖨️ Print / Save PDF" data-ar="🖨️ طباعة / حفظ PDF">🖨️ Print / Save PDF</button>
+            </div>
         </header>
 
-        <div class="card">
-            <h2>1. Philosophy & Objective</h2>
-            <p>This framework enforces a <strong>proactive, continuous monitoring approach</strong>. A risk is an uncertain event that, if it occurs, has a positive or negative effect on project objectives. By actively managing the Risk Register throughout the entire project lifecycle, the Implementation Partner and the Client will minimize surprises and protect the budget, schedule, and quality.</p>
-        </div>
-
-        <div class="card">
-            <h2>2. The Continuous Risk Lifecycle</h2>
-            <div class="lifecycle">
-                <div class="phase">1<br>Identify</div>
-                <div class="phase">2<br>Assess & Rank</div>
-                <div class="phase">3<br>Action Plan (Respond)</div>
-                <div class="phase">4<br>Monitor & Control</div>
+        <main id="main-content">
+            <div class="card">
+                <h2>1. Philosophy & Objective</h2>
+                <p>This framework enforces a <strong>proactive, continuous monitoring approach</strong>. A risk is an uncertain event that, if it occurs, has a positive or negative effect on project objectives. By actively managing the Risk Register throughout the entire project lifecycle, the Implementation Partner and the Client will minimize surprises and protect the budget, schedule, and quality.</p>
             </div>
-            <p style="margin-top: 2rem; text-align: center; color: var(--secondary);"><em>This cycle is repeated on a regular cadence (e.g., bi-weekly) during Project Status Meetings.</em></p>
-        </div>
 
-        <div class="card">
-            <h2>3. Risk Assessment Matrix (Probability × Impact)</h2>
-            <p>All identified risks are scored based on likelihood and potential impact on operations or timeline. Exposure = Probability × Impact.</p>
-            <div style="overflow-x: auto;">
-                <table class="matrix-table">
-                    <thead>
-                        <tr>
-                            <th rowspan="2" style="width: 20%;">Probability</th>
-                            <th colspan="3">Impact on Project (Scope, Time, Cost)</th>
-                        </tr>
-                        <tr>
-                            <th>Minor (1)</th>
-                            <th>Moderate (2)</th>
-                            <th>Severe (3)</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th>High (3)<br><small>> 75% chance</small></th>
-                            <td class="bg-med">Medium (3)</td>
-                            <td class="bg-high">High (6)</td>
-                            <td class="bg-critical">Critical (9)</td>
-                        </tr>
-                        <tr>
-                            <th>Medium (2)<br><small>25% - 75% chance</small></th>
-                            <td class="bg-low">Low (2)</td>
-                            <td class="bg-med">Medium (4)</td>
-                            <td class="bg-high">High (6)</td>
-                        </tr>
-                        <tr>
-                            <th>Low (1)<br><small>< 25% chance</small></th>
-                            <td class="bg-low">Low (1)</td>
-                            <td class="bg-low">Low (2)</td>
-                            <td class="bg-med">Medium (3)</td>
-                        </tr>
-                    </tbody>
-                </table>
+            <div class="card">
+                <h2>2. The Continuous Risk Lifecycle</h2>
+                <div class="lifecycle">
+                    <div class="phase">1<br>Identify</div>
+                    <div class="phase">2<br>Assess & Rank</div>
+                    <div class="phase">3<br>Action Plan (Respond)</div>
+                    <div class="phase">4<br>Monitor & Control</div>
+                </div>
+                <p style="margin-top: 2rem; text-align: center; color: var(--secondary);"><em>This cycle is repeated on a regular cadence (e.g., bi-weekly) during Project Status Meetings.</em></p>
             </div>
-        </div>
 
-        <div class="card">
-            <h2>4. Risk Response Strategies</h2>
-            <div class="strategy-grid">
-                <div class="strategy-card">
-                    <h3>🛑 Avoid</h3>
-                    <p>Change the project plan to eliminate the threat entirely. <em>Ex: Removing a highly complex, non-critical legacy system integration from the initial deployment scope.</em></p>
+            <div class="card">
+                <h2>3. Risk Assessment Matrix (Probability × Impact)</h2>
+                <p>All identified risks are scored based on likelihood and potential impact on operations or timeline. Exposure = Probability × Impact.</p>
+
+                <div class="matrix-controls">
+                    <div class="field-group">
+                        <label for="risk-prob-select" data-en="Select Probability" data-ar="اختر الاحتمالية">Select Probability</label>
+                        <select id="risk-prob-select">
+                            <option value="3" data-en="High (3) — &gt; 75% chance" data-ar="مرتفعة (٣) — احتمال يتجاوز ٧٥٪">High (3) — &gt; 75% chance</option>
+                            <option value="2" selected data-en="Medium (2) — 25%–75% chance" data-ar="متوسطة (٢) — احتمال ٢٥٪ إلى ٧٥٪">Medium (2) — 25%–75% chance</option>
+                            <option value="1" data-en="Low (1) — &lt; 25% chance" data-ar="منخفضة (١) — احتمال أقل من ٢٥٪">Low (1) — &lt; 25% chance</option>
+                        </select>
+                    </div>
+                    <div class="field-group">
+                        <label for="risk-impact-select" data-en="Select Impact" data-ar="اختر الأثر">Select Impact</label>
+                        <select id="risk-impact-select">
+                            <option value="1" data-en="Minor (1)" data-ar="محدود (١)">Minor (1)</option>
+                            <option value="2" selected data-en="Moderate (2)" data-ar="متوسط (٢)">Moderate (2)</option>
+                            <option value="3" data-en="Severe (3)" data-ar="جسيم (٣)">Severe (3)</option>
+                        </select>
+                    </div>
                 </div>
-                <div class="strategy-card">
-                    <h3>🛡️ Mitigate</h3>
-                    <p>Reduce the probability or impact of the risk. <em>Ex: Conducting extra, targeted training sessions to mitigate the risk of low user adoption.</em></p>
+
+                <div style="overflow-x: auto;">
+                    <table class="matrix-table">
+                        <thead>
+                            <tr>
+                                <th rowspan="2" scope="col" style="width: 22%;">Probability</th>
+                                <th colspan="3" scope="colgroup">Impact on Project (Scope, Time, Cost)</th>
+                            </tr>
+                            <tr>
+                                <th scope="col">Minor (1)</th>
+                                <th scope="col">Moderate (2)</th>
+                                <th scope="col">Severe (3)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">High (3)<br><small>&gt; 75% chance</small></th>
+                                <td class="bg-med"><button type="button" class="matrix-cell-btn" data-prob="3" data-impact="1" data-en="Medium (3)" data-ar="متوسط (٣)">Medium (3)</button></td>
+                                <td class="bg-high"><button type="button" class="matrix-cell-btn" data-prob="3" data-impact="2" data-en="High (6)" data-ar="مرتفع (٦)">High (6)</button></td>
+                                <td class="bg-critical"><button type="button" class="matrix-cell-btn" data-prob="3" data-impact="3" data-en="Critical (9)" data-ar="حرج (٩)">Critical (9)</button></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Medium (2)<br><small>25% - 75% chance</small></th>
+                                <td class="bg-low"><button type="button" class="matrix-cell-btn" data-prob="2" data-impact="1" data-en="Low (2)" data-ar="منخفض (٢)">Low (2)</button></td>
+                                <td class="bg-med"><button type="button" class="matrix-cell-btn" data-prob="2" data-impact="2" data-en="Medium (4)" data-ar="متوسط (٤)">Medium (4)</button></td>
+                                <td class="bg-high"><button type="button" class="matrix-cell-btn" data-prob="2" data-impact="3" data-en="High (6)" data-ar="مرتفع (٦)">High (6)</button></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Low (1)<br><small>&lt; 25% chance</small></th>
+                                <td class="bg-low"><button type="button" class="matrix-cell-btn" data-prob="1" data-impact="1" data-en="Low (1)" data-ar="منخفض (١)">Low (1)</button></td>
+                                <td class="bg-low"><button type="button" class="matrix-cell-btn" data-prob="1" data-impact="2" data-en="Low (2)" data-ar="منخفض (٢)">Low (2)</button></td>
+                                <td class="bg-med"><button type="button" class="matrix-cell-btn" data-prob="1" data-impact="3" data-en="Medium (3)" data-ar="متوسط (٣)">Medium (3)</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                <div class="strategy-card">
-                    <h3>🔄 Transfer</h3>
-                    <p>Shift the impact and ownership to a third party. <em>Ex: Relying on the software publisher's cloud SLA for server uptime rather than managing hosting internally.</em></p>
-                </div>
-                <div class="strategy-card">
-                    <h3>✅ Accept</h3>
-                    <p>Acknowledge the risk but take no proactive action, establishing a <strong>Fallback Plan</strong> if it occurs. Used primarily for Low Exposure risks.</p>
+
+                <div class="exposure-panel" id="risk-exposure-panel" aria-live="polite" data-i18n-ignore="true"></div>
+            </div>
+
+            <div class="card">
+                <h2>4. Risk Response Strategies</h2>
+                <div class="strategy-grid">
+                    <div class="strategy-card" data-strategy="avoid">
+                        <h3>🛑 Avoid</h3>
+                        <p>Change the project plan to eliminate the threat entirely. <em>Ex: Removing a highly complex, non-critical legacy system integration from the initial deployment scope.</em></p>
+                    </div>
+                    <div class="strategy-card" data-strategy="mitigate">
+                        <h3>🛡️ Mitigate</h3>
+                        <p>Reduce the probability or impact of the risk. <em>Ex: Conducting extra, targeted training sessions to mitigate the risk of low user adoption.</em></p>
+                    </div>
+                    <div class="strategy-card" data-strategy="transfer">
+                        <h3>🔄 Transfer</h3>
+                        <p>Shift the impact and ownership to a third party. <em>Ex: Relying on the software publisher's cloud SLA for server uptime rather than managing hosting internally.</em></p>
+                    </div>
+                    <div class="strategy-card" data-strategy="accept">
+                        <h3>✅ Accept</h3>
+                        <p>Acknowledge the risk but take no proactive action, establishing a <strong>Fallback Plan</strong> if it occurs. Used primarily for Low Exposure risks.</p>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="card">
-            <h2>5. Real-World Implementation Risk Scenarios</h2>
-            <div style="overflow-x: auto;">
-                <table style="width: 100%; border-collapse: collapse; text-align: left; margin-top: 1rem;">
-                    <tr style="border-bottom: 2px solid var(--border);">
-                        <th style="padding: 1rem;">Risk Description</th>
-                        <th style="padding: 1rem;">Exposure</th>
-                        <th style="padding: 1rem;">Mitigation Strategy (Owner)</th>
-                    </tr>
-                    <tr style="border-bottom: 1px solid var(--border);">
-                        <td style="padding: 1rem;"><strong>Client Master Data is severely corrupted or incomplete</strong> during the extraction phase prior to migration.</td>
-                        <td style="padding: 1rem;"><span class="bg-high" style="padding: 0.25rem 0.5rem; border-radius: 4px;">High (6)</span></td>
-                        <td style="padding: 1rem;"><strong>Mitigate:</strong> Initiate data cleansing workshops immediately during the planning phase, weeks before migration formally starts. (Owner: Client Data Stewards)</td>
-                    </tr>
-                    <tr style="border-bottom: 1px solid var(--border);">
-                        <td style="padding: 1rem;"><strong>Resistance to Change:</strong> Staff refuse to move away from legacy Excel workflows and resist system adoption.</td>
-                        <td style="padding: 1rem;"><span class="bg-med" style="padding: 0.25rem 0.5rem; border-radius: 4px;">Medium (4)</span></td>
-                        <td style="padding: 1rem;"><strong>Mitigate:</strong> Strong championing by department heads; early system demos to build buy-in and demonstrate efficiency gains. (Owner: Client Project Sponsor)</td>
-                    </tr>
-                    <tr>
-                        <td style="padding: 1rem;"><strong>Scope Creep:</strong> Constant requests for custom modules or deviations from the approved Blueprint document.</td>
-                        <td style="padding: 1rem;"><span class="bg-high" style="padding: 0.25rem 0.5rem; border-radius: 4px;">High (6)</span></td>
-                        <td style="padding: 1rem;"><strong>Avoid:</strong> Strictly enforce the Change Management process. Require Steering Committee budget sign-off for any non-standard features. (Owner: Project Manager)</td>
-                    </tr>
-                </table>
+            <div class="card">
+                <h2>5. Real-World Implementation Risk Scenarios</h2>
+                <div style="overflow-x: auto;">
+                    <table class="scenarios-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Risk Description</th>
+                                <th scope="col">Exposure</th>
+                                <th scope="col">Mitigation Strategy (Owner)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Client Master Data is severely corrupted or incomplete</strong> during the extraction phase prior to migration.</td>
+                                <td><span class="exposure-badge bg-high">High (6)</span></td>
+                                <td><strong>Mitigate:</strong> Initiate data cleansing workshops immediately during the planning phase, weeks before migration formally starts. (Owner: Client Data Stewards)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Resistance to Change:</strong> Staff refuse to move away from legacy Excel workflows and resist system adoption.</td>
+                                <td><span class="exposure-badge bg-med">Medium (4)</span></td>
+                                <td><strong>Mitigate:</strong> Strong championing by department heads; early system demos to build buy-in and demonstrate efficiency gains. (Owner: Client Project Sponsor)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Scope Creep:</strong> Constant requests for custom modules or deviations from the approved Blueprint document.</td>
+                                <td><span class="exposure-badge bg-high">High (6)</span></td>
+                                <td><strong>Avoid:</strong> Strictly enforce the Change Management process. Require Steering Committee budget sign-off for any non-standard features. (Owner: Project Manager)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
-        </div>
+        </main>
 
+        <footer class="site-footer">
+            <span data-en="Scando Integrated Solutions — Enterprise Implementation Governance" data-ar="سكاندو للحلول المتكاملة — حوكمة تنفيذ المشاريع المؤسسية">Scando Integrated Solutions — Enterprise Implementation Governance</span>
+            <div class="site-footer-links">
+                <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+                <a href="change_management_framework.html" data-en="Change Management" data-ar="إدارة التغيير">Change Management</a>
+                <a href="issue_management_framework.html" data-en="Issue Management" data-ar="إدارة المشكلات">Issue Management</a>
+            </div>
+        </footer>
     </div>
+
+    <script>
+        (function () {
+            const probSelect = document.getElementById("risk-prob-select");
+            const impactSelect = document.getElementById("risk-impact-select");
+            const cellButtons = Array.from(document.querySelectorAll(".matrix-cell-btn"));
+            const strategyCards = Array.from(document.querySelectorAll(".strategy-card"));
+            const panel = document.getElementById("risk-exposure-panel");
+
+            const ratingMeta = {
+                low: {
+                    cssClass: "bg-low",
+                    strategies: ["accept"],
+                    en: {
+                        level: "Low",
+                        strategy: "Accept (with Fallback Plan)",
+                        cadence: "Monitor during routine bi-weekly status reviews."
+                    },
+                    ar: {
+                        level: "منخفض",
+                        strategy: "القبول (مع خطة بديلة)",
+                        cadence: "متابعة دورية خلال اجتماعات حالة المشروع كل أسبوعين."
+                    }
+                },
+                med: {
+                    cssClass: "bg-med",
+                    strategies: ["mitigate"],
+                    en: {
+                        level: "Medium",
+                        strategy: "Mitigate & Monitor",
+                        cadence: "Assign a risk owner and review progress bi-weekly."
+                    },
+                    ar: {
+                        level: "متوسط",
+                        strategy: "التخفيف والمتابعة",
+                        cadence: "تعيين مسؤول عن الخطر ومراجعة التقدم كل أسبوعين."
+                    }
+                },
+                high: {
+                    cssClass: "bg-high",
+                    strategies: ["mitigate", "transfer"],
+                    en: {
+                        level: "High",
+                        strategy: "Mitigate or Transfer",
+                        cadence: "Active weekly PM oversight with preventive action plan."
+                    },
+                    ar: {
+                        level: "مرتفع",
+                        strategy: "التخفيف أو النقل",
+                        cadence: "إشراف أسبوعي من مدير المشروع مع خطة عمل وقائية."
+                    }
+                },
+                critical: {
+                    cssClass: "bg-critical",
+                    strategies: ["avoid", "mitigate"],
+                    en: {
+                        level: "Critical",
+                        strategy: "Avoid / Immediate Mitigation",
+                        cadence: "Immediate escalation to Steering Committee / Sponsors."
+                    },
+                    ar: {
+                        level: "حرج",
+                        strategy: "التجنب أو المعالجة الفورية",
+                        cadence: "تصعيد فوري إلى اللجنة التوجيهية ورعاة المشروع."
+                    }
+                }
+            };
+
+            function toArabicDigits(num) {
+                const map = ["٠", "١", "٢", "٣", "٤", "٥", "٦", "٧", "٨", "٩"];
+                return String(num).replace(/\d/g, (d) => map[Number(d)]);
+            }
+
+            function getTier(score) {
+                if (score >= 9) return "critical";
+                if (score >= 6) return "high";
+                if (score >= 3) return "med";
+                return "low";
+            }
+
+            function updateExplorer(prob, impact) {
+                const p = Number(prob);
+                const i = Number(impact);
+                const score = p * i;
+                const tierKey = getTier(score);
+                const tier = ratingMeta[tierKey];
+                const lang = window.currentLanguage === "ar" ? "ar" : "en";
+                const info = tier[lang];
+
+                probSelect.value = String(p);
+                impactSelect.value = String(i);
+
+                cellButtons.forEach((btn) => {
+                    const match = Number(btn.dataset.prob) === p && Number(btn.dataset.impact) === i;
+                    btn.classList.toggle("is-selected", match);
+                    btn.setAttribute("aria-pressed", String(match));
+                });
+
+                strategyCards.forEach((card) => {
+                    card.classList.toggle("is-highlighted", tier.strategies.includes(card.dataset.strategy));
+                });
+
+                const scoreFormula = lang === "ar"
+                    ? `${toArabicDigits(p)} × ${toArabicDigits(i)} = ${toArabicDigits(score)}`
+                    : `${p} × ${i} = ${score}`;
+
+                const labels = lang === "ar"
+                    ? {
+                        score: "حساب التعرض (الاحتمالية × الأثر)",
+                        level: "تصنيف الخطر",
+                        strategy: "الاستراتيجية الموصى بها",
+                        cadence: "وتيرة المتابعة والحوكمة"
+                    }
+                    : {
+                        score: "Exposure Score (P × I)",
+                        level: "Risk Level",
+                        strategy: "Recommended Response",
+                        cadence: "Monitoring Cadence"
+                    };
+
+                const scoreText = lang === "ar" ? `${info.level} (${toArabicDigits(score)})` : `${info.level} (${score})`;
+
+                panel.innerHTML = `
+                    <div>
+                        <span class="exposure-stat-label">${labels.score}</span>
+                        <span class="exposure-stat-value">${scoreFormula}</span>
+                    </div>
+                    <div>
+                        <span class="exposure-stat-label">${labels.level}</span>
+                        <span class="exposure-pill ${tier.cssClass}">${scoreText}</span>
+                    </div>
+                    <div>
+                        <span class="exposure-stat-label">${labels.strategy}</span>
+                        <span class="exposure-stat-value">${info.strategy}</span>
+                    </div>
+                    <div>
+                        <span class="exposure-stat-label">${labels.cadence}</span>
+                        <span class="exposure-stat-value">${info.cadence}</span>
+                    </div>
+                `;
+            }
+
+            cellButtons.forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    updateExplorer(btn.dataset.prob, btn.dataset.impact);
+                });
+            });
+
+            probSelect.addEventListener("change", () => updateExplorer(probSelect.value, impactSelect.value));
+            impactSelect.addEventListener("change", () => updateExplorer(probSelect.value, impactSelect.value));
+
+            document.addEventListener("scando:languagechange", () => {
+                updateExplorer(probSelect.value, impactSelect.value);
+            });
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", () => updateExplorer(probSelect.value, impactSelect.value));
+            } else {
+                updateExplorer(probSelect.value, impactSelect.value);
+            }
+        })();
+    </script>
 </body>
 </html>

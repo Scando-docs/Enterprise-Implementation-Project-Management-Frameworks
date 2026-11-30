@@ -10,42 +10,37 @@
         :root {
             --primary: #1e3a8a; /* Deep Blue */
             --secondary: #3b82f6; /* Blue */
+            --nav-accent: #1e3a8a;
+            --step-border: #3b82f6;
             --accent: #f59e0b; /* Amber */
             --text-main: #1f2937;
             --bg-main: #f3f4f6;
             --bg-card: #ffffff;
             --border: #e5e7eb;
-            --critical: #ef4444;
-            --high: #f97316;
-            --medium: #eab308;
-            --low: #22c55e;
+            --critical: #dc2626;
+            --high: #c2410c;
+            --medium: #a16207;
+            --low: #15803d;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, sans-serif; }
-        
-        body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body { background-color: var(--bg-main); color: var(--text-main); line-height: 1.6; font-family: Inter, -apple-system, "Segoe UI", sans-serif; }
         .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
 
-        .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 18px; margin-bottom: 2rem; background: white; border: 1px solid var(--border); border-radius: 8px; }
-        .brand img { display: block; width: 220px; max-width: 40vw; height: auto; }
-        .nav-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
-        .nav-links a { color: var(--primary); font-weight: 700; text-decoration: none; direction: rtl; font-family: Tahoma, Arial, sans-serif; }
-        .nav-links a:hover { color: var(--secondary); text-decoration: underline; }
-        @media (max-width: 768px) { .site-nav { align-items: flex-start; flex-direction: column; } .nav-links { gap: 8px 16px; } }
-        
-        header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 3rem 2rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
-        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-        header p { font-size: 1.1rem; opacity: 0.9; }
+        header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 2.75rem 2rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        header h1 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); margin-bottom: 0.5rem; }
+        header p { font-size: 1.1rem; opacity: 0.92; }
 
         .card { background: var(--bg-card); border-radius: 12px; padding: 2rem; margin-bottom: 2rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border: 1px solid var(--border); }
-        .card h2 { color: var(--primary); margin-bottom: 1.5rem; font-size: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
+        .card h2 { color: var(--primary); margin-bottom: 1.25rem; font-size: 1.5rem; border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; }
 
         table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
         th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--border); }
         th { background-color: #f8fafc; font-weight: 600; color: var(--primary); }
         tr:hover { background-color: #f8fafc; }
 
-        .badge { padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 600; color: white; }
+        .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.875rem; font-weight: 700; color: white; }
         .badge.critical { background-color: var(--critical); }
         .badge.high { background-color: var(--high); }
         .badge.medium { background-color: var(--medium); }
@@ -57,30 +52,36 @@
         .step-content h3 { margin-bottom: 0.5rem; color: var(--primary); }
 
         .scenario-box { background: #eff6ff; border-left: 4px solid var(--secondary); padding: 1.5rem; margin-bottom: 1rem; border-radius: 0 8px 8px 0; }
+        .scenario-box:last-child { margin-bottom: 0; }
         .scenario-box h4 { color: var(--primary); margin-bottom: 0.5rem; }
 
         @media (min-width: 768px) {
             .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
         }
 
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .step { flex-direction: column; }
+            .step-number { margin-bottom: 0.85rem; }
+        }
+
         @media print {
-            body { background: white; }
-            .container { padding: 0; }
-            .card { box-shadow: none; border: none; break-inside: avoid; }
-            header { background: white; color: black; border-bottom: 2px solid black; padding: 1rem 0; box-shadow: none; }
-            .badge { border: 1px solid black; color: black; background: transparent !important; }
+            .badge { border: 1px solid #000000; }
         }
     </style>
 </head>
 <body data-page="issue">
+    <a class="skip-link" href="#main-content" data-en="Skip to main content" data-ar="تخطي إلى المحتوى الرئيسي">Skip to main content</a>
     <div class="container">
         <nav class="site-nav" aria-label="Main navigation">
-            <a class="brand" href="index.html" aria-label="Scando Integrated Solutions"><img src="Scando.png" alt="Scando Integrated Solutions"></a>
+            <a class="brand" href="index.html" aria-label="Scando Integrated Solutions" data-en-aria="Scando Integrated Solutions" data-ar-aria="سكاندو للحلول المتكاملة">
+                <img src="Scando.png" alt="Scando Integrated Solutions" data-en-alt="Scando Integrated Solutions" data-ar-alt="سكاندو للحلول المتكاملة">
+            </a>
             <div class="site-nav-controls">
                 <div class="nav-links">
                     <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
                     <a href="change_management_framework.html" data-en="Change Management" data-ar="إدارة التغيير">Change Management</a>
-                    <a href="issue_management_framework.html" data-en="Issue Management" data-ar="إدارة المشكلات">Issue Management</a>
+                    <a href="issue_management_framework.html" aria-current="page" data-en="Issue Management" data-ar="إدارة المشكلات">Issue Management</a>
                     <a href="risk_management_framework.html" data-en="Risk Management" data-ar="إدارة المخاطر">Risk Management</a>
                 </div>
                 <div class="language-switch" role="group" aria-label="Language">
@@ -89,142 +90,360 @@
                 </div>
             </div>
         </nav>
+
         <header>
-            <h1>Issue Management Framework</h1>
-            <p>Systematic Issue Resolution | Standard Implementation Methodology</p>
+            <div class="header-bar">
+                <div class="header-copy">
+                    <h1>Issue Management Framework</h1>
+                    <p>Systematic Issue Resolution | Standard Implementation Methodology</p>
+                </div>
+                <button type="button" class="print-btn" onclick="window.print()" data-en="🖨️ Print / Save PDF" data-ar="🖨️ طباعة / حفظ PDF">🖨️ Print / Save PDF</button>
+            </div>
         </header>
 
-        <div class="card">
-            <h2>1. Overview & Objectives</h2>
-            <p>While risks are potential future events, <strong>issues are realities currently impacting the project</strong>. This framework establishes clear Service Level Agreements (SLAs), strict escalation paths, and categorized routing to ensure the implementation team and client stakeholders resolve roadblocks rapidly—especially during critical phases like Data Migration and UAT—without threatening the project timeline.</p>
-        </div>
-
-        <div class="card">
-            <h2>2. Issue Classification & Service Level Agreements (SLAs)</h2>
-            <p>To ensure alignment between Client Process Owners and the Implementation Team, issues must be categorized and prioritized upon submission.</p>
-            
-            <div style="overflow-x: auto;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Priority</th>
-                            <th>Definition (System Context)</th>
-                            <th>Target Response</th>
-                            <th>Target Resolution</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><span class="badge critical">Critical</span></td>
-                            <td>System down (Go-Live phase), complete halt of UAT, or major financial data corruption. Prevents core project progress.</td>
-                            <td>4 Hours</td>
-                            <td>24 Hours (Requires RCA)</td>
-                        </tr>
-                        <tr>
-                            <td><span class="badge high">High</span></td>
-                            <td>Major module (e.g., Procurement) workflow broken, severely impacting critical deliverables. No workaround exists.</td>
-                            <td>8 Hours</td>
-                            <td>3 Working Days</td>
-                        </tr>
-                        <tr>
-                            <td><span class="badge medium">Medium</span></td>
-                            <td>Sub-component defect, minor report formatting issue, or manageable data mapping error. Workaround available.</td>
-                            <td>24 Hours</td>
-                            <td>10 Working Days</td>
-                        </tr>
-                        <tr>
-                            <td><span class="badge low">Low</span></td>
-                            <td>Cosmetic UI issues, non-critical translation updates, or future enhancement requests.</td>
-                            <td>48 Hours</td>
-                            <td>Best Effort (Next Sprint)</td>
-                        </tr>
-                    </tbody>
-                </table>
+        <main id="main-content">
+            <div class="card">
+                <h2>1. Overview & Objectives</h2>
+                <p>While risks are potential future events, <strong>issues are realities currently impacting the project</strong>. This framework establishes clear Service Level Agreements (SLAs), strict escalation paths, and categorized routing to ensure the implementation team and client stakeholders resolve roadblocks rapidly—especially during critical phases like Data Migration and UAT—without threatening the project timeline.</p>
             </div>
-        </div>
 
-        <div class="card">
-            <h2>3. The Issue Lifecycle Workflow</h2>
-            <div class="workflow">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <div class="step-content">
-                        <h3>Identification & Logging (Status: Received)</h3>
-                        <p>Any project team member (e.g., Client Key Users) identifies an issue and logs it in the centralized Project Issue Tracker. Must include: Category (Technical, Functional, Data), Steps to Reproduce, and tentative Priority.</p>
-                    </div>
+            <div class="card">
+                <h2>2. Issue Classification & Service Level Agreements (SLAs)</h2>
+                <p>To ensure alignment between Client Process Owners and the Implementation Team, issues must be categorized and prioritized upon submission.</p>
+
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Priority</th>
+                                <th scope="col">Definition (System Context)</th>
+                                <th scope="col">Target Response</th>
+                                <th scope="col">Target Resolution</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="badge critical">Critical</span></td>
+                                <td>System down (Go-Live phase), complete halt of UAT, or major financial data corruption. Prevents core project progress.</td>
+                                <td>4 Hours</td>
+                                <td>24 Hours (Requires RCA)</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge high">High</span></td>
+                                <td>Major module (e.g., Procurement) workflow broken, severely impacting critical deliverables. No workaround exists.</td>
+                                <td>8 Hours</td>
+                                <td>3 Working Days</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge medium">Medium</span></td>
+                                <td>Sub-component defect, minor report formatting issue, or manageable data mapping error. Workaround available.</td>
+                                <td>24 Hours</td>
+                                <td>10 Working Days</td>
+                            </tr>
+                            <tr>
+                                <td><span class="badge low">Low</span></td>
+                                <td>Cosmetic UI issues, non-critical translation updates, or future enhancement requests.</td>
+                                <td>48 Hours</td>
+                                <td>Best Effort (Next Sprint)</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <div class="step-content">
-                        <h3>Triage & Assignment (Status: Open)</h3>
-                        <p>The Project Management Team reviews the issue within the Response Target, validates the priority, and assigns an Issue Owner (e.g., Lead Functional Consultant, Client IT Lead).</p>
-                    </div>
-                </div>
-                <div class="step">
-                    <div class="step-content">
-                        <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
-                            <div class="step-number" style="margin-right: 1rem;">3</div>
-                            <h3>Analysis & Remediation (Status: In Progress)</h3>
+            </div>
+
+            <div class="card">
+                <h2>3. The Issue Lifecycle Workflow</h2>
+                <div class="workflow">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Identification & Logging (Status: Received)</h3>
+                            <p>Any project team member (e.g., Client Key Users) identifies an issue and logs it in the centralized Project Issue Tracker. Must include: Category (Technical, Functional, Data, Resource), Steps to Reproduce, and tentative Priority.</p>
                         </div>
-                        <p>The Issue Owner implements a fix. If the fix requires modifying the overall scope or budget, the issue pauses here and formally triggers the <strong>Change Management Process</strong>.</p>
                     </div>
-                </div>
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <div class="step-content">
-                        <h3>Validation (Status: Waiting Approval)</h3>
-                        <p>The originator or relevant Client Process Owner tests the resolution in the Staging/UAT environment to ensure it meets business requirements.</p>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Triage & Assignment (Status: Open)</h3>
+                            <p>The Project Management Team reviews the issue within the Response Target, validates the priority, and assigns an Issue Owner (e.g., Lead Functional Consultant, Client IT Lead).</p>
+                        </div>
                     </div>
-                </div>
-                <div class="step">
-                    <div class="step-number">5</div>
-                    <div class="step-content">
-                        <h3>Closure (Status: Resolved)</h3>
-                        <p>Formal approval is recorded. For Critical issues, a brief Root Cause Analysis (RCA) is appended to the log to prevent recurrence.</p>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Analysis & Remediation (Status: In Progress)</h3>
+                            <p>The Issue Owner implements a fix. If the fix requires modifying the overall scope or budget, the issue pauses here and formally triggers the <a class="inline-link" href="change_management_framework.html">Change Management Process</a>.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Validation (Status: Waiting Approval)</h3>
+                            <p>The originator or relevant Client Process Owner tests the resolution in the Staging/UAT environment to ensure it meets business requirements.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Closure (Status: Resolved)</h3>
+                            <p>Formal approval is recorded. For Critical issues, a brief Root Cause Analysis (RCA) is appended to the log to prevent recurrence.</p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="grid-2">
+            <div class="grid-2">
+                <div class="card">
+                    <h2>4. Escalation Matrix</h2>
+                    <p>If SLA targets are breached, the following automated escalation path applies:</p>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li><strong>1 Day Overdue:</strong> Alert to designated Issue Owner and Project Managers.</li>
+                        <li><strong>3 Days Overdue:</strong> Escalated to Joint PM Team & relevant Client Process Owners.</li>
+                        <li><strong>5 Days Overdue:</strong> Escalated to Implementation Vendor Operational Leadership.</li>
+                        <li><strong>10+ Days Overdue:</strong> Escalated to the Steering Committee / Project Sponsors for executive intervention.</li>
+                    </ul>
+                </div>
+
+                <div class="card">
+                    <h2>5. Roles & Responsibilities</h2>
+                    <ul style="margin-left: 1.5rem; margin-top: 1rem;">
+                        <li><strong>Originator (Key Users):</strong> Clearly document the issue with evidence (screenshots, expected vs actual results).</li>
+                        <li><strong>Project Managers:</strong> Triage, assign, and monitor issue health. Run weekly issue review meetings.</li>
+                        <li><strong>Issue Owner:</strong> Resolve within SLA, provide daily updates on High/Critical issues.</li>
+                        <li><strong>Steering Committee:</strong> Unblock resources or make executive decisions for escalated issues.</li>
+                    </ul>
+                </div>
+            </div>
+
             <div class="card">
-                <h2>4. Escalation Matrix</h2>
-                <p>If SLA targets are breached, the following automated escalation path applies:</p>
-                <ul style="margin-left: 1.5rem; margin-top: 1rem;">
-                    <li><strong>1 Day Overdue:</strong> Alert to designated Issue Owner and Project Managers.</li>
-                    <li><strong>3 Days Overdue:</strong> Escalated to Joint PM Team & relevant Client Process Owners.</li>
-                    <li><strong>5 Days Overdue:</strong> Escalated to Implementation Vendor Operational Leadership.</li>
-                    <li><strong>10+ Days Overdue:</strong> Escalated to the Steering Committee / Project Sponsors for executive intervention.</li>
-                </ul>
+                <h2>6. Real-World Implementation Scenarios</h2>
+
+                <div class="scenario-box">
+                    <h4>Scenario A: Data Migration Mismatch</h4>
+                    <p><strong>Issue:</strong> During the data migration phase, opening balances provided by the Client Finance team do not map correctly to the new Chart of Accounts.</p>
+                    <p><strong>Action:</strong> Logged as <em>High Priority</em> (Functional/Data). Assigned jointly to the Client Finance Lead and the Lead Consultant to resolve mapping logic within 3 days to prevent UAT delays.</p>
+                </div>
+
+                <div class="scenario-box">
+                    <h4>Scenario B: Key User Unavailable for UAT</h4>
+                    <p><strong>Issue:</strong> The primary Procurement Key User is on unexpected leave during the critical UAT week.</p>
+                    <p><strong>Action:</strong> Logged as <em>High Priority</em> (Resource). Escalated immediately to the Client Project Sponsor to assign a proxy user to prevent schedule slippage.</p>
+                </div>
             </div>
 
             <div class="card">
-                <h2>5. Roles & Responsibilities</h2>
-                <ul style="margin-left: 1.5rem; margin-top: 1rem;">
-                    <li><strong>Originator (Key Users):</strong> Clearly document the issue with evidence (screenshots, expected vs actual results).</li>
-                    <li><strong>Project Managers:</strong> Triage, assign, and monitor issue health. Run weekly issue review meetings.</li>
-                    <li><strong>Issue Owner:</strong> Resolve within SLA, provide daily updates on High/Critical issues.</li>
-                    <li><strong>Steering Committee:</strong> Unblock resources or make executive decisions for escalated issues.</li>
-                </ul>
-            </div>
-        </div>
+                <h2 data-en="7. Standard Issue Report Template" data-ar="٧. نموذج الإبلاغ القياسي عن مشكلة">7. Standard Issue Report Template</h2>
+                <p data-en="To log an issue in step 1 of the lifecycle, complete the interactive builder below to auto-calculate its SLA targets, then copy the report for the Project Issue Tracker or email it to the PM Team." data-ar="لتسجيل مشكلة في الخطوة الأولى من دورة المعالجة، أكمل النموذج التفاعلي أدناه لحساب مستهدفات اتفاقية مستوى الخدمة تلقائيًا، ثم انسخه إلى سجل المشكلات أو أرسله بالبريد إلى فريق إدارة المشروع.">To log an issue in step 1 of the lifecycle, complete the interactive builder below to auto-calculate its SLA targets, then copy the report for the Project Issue Tracker or email it to the PM Team.</p>
 
-        <div class="card">
-            <h2>6. Real-World Implementation Scenarios</h2>
-            
-            <div class="scenario-box">
-                <h4>Scenario A: Data Migration Mismatch</h4>
-                <p><strong>Issue:</strong> During the data migration phase, opening balances provided by the Client Finance team do not map correctly to the new Chart of Accounts.</p>
-                <p><strong>Action:</strong> Logged as <em>High Priority</em> (Functional/Data). Assigned jointly to the Client Finance Lead and the Lead Consultant to resolve mapping logic within 3 days to prevent UAT delays.</p>
-            </div>
+                <div class="builder-layout">
+                    <form class="builder-form" id="issue-builder-form" onsubmit="return false;">
+                        <p class="builder-form-title" data-en="Interactive Issue Report Builder" data-ar="منشئ بلاغ المشكلة التفاعلي">Interactive Issue Report Builder</p>
 
-            <div class="scenario-box">
-                <h4>Scenario B: Key User Unavailable for UAT</h4>
-                <p><strong>Issue:</strong> The primary Procurement Key User is on unexpected leave during the critical UAT week.</p>
-                <p><strong>Action:</strong> Logged as <em>High Priority</em> (Resource). Escalated immediately to the Client Project Sponsor to assign a proxy user to prevent schedule slippage.</p>
-            </div>
-        </div>
+                        <div class="field-group">
+                            <label for="issue-title" data-en="Issue Summary / Title" data-ar="ملخص أو عنوان المشكلة">Issue Summary / Title</label>
+                            <input id="issue-title" type="text" placeholder="e.g., Opening balances fail validation in UAT" data-en-placeholder="e.g., Opening balances fail validation in UAT" data-ar-placeholder="مثال: فشل التحقق من الأرصدة الافتتاحية في UAT">
+                        </div>
 
+                        <div class="field-row-2">
+                            <div class="field-group">
+                                <label for="issue-category" data-en="Category" data-ar="الفئة">Category</label>
+                                <select id="issue-category">
+                                    <option value="Technical" data-en="Technical" data-ar="تقنية">Technical</option>
+                                    <option value="Functional" data-en="Functional" data-ar="وظيفية">Functional</option>
+                                    <option value="Data" data-en="Data" data-ar="بيانات">Data</option>
+                                    <option value="Resource" data-en="Resource" data-ar="موارد">Resource</option>
+                                </select>
+                            </div>
+                            <div class="field-group">
+                                <label for="issue-priority" data-en="Tentative Priority" data-ar="الأولوية المبدئية">Tentative Priority</label>
+                                <select id="issue-priority">
+                                    <option value="Critical" data-en="Critical" data-ar="حرجة">Critical</option>
+                                    <option value="High" selected data-en="High" data-ar="عالية">High</option>
+                                    <option value="Medium" data-en="Medium" data-ar="متوسطة">Medium</option>
+                                    <option value="Low" data-en="Low" data-ar="منخفضة">Low</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="sla-preview-note" id="issue-sla-banner" data-i18n-ignore="true"></div>
+
+                        <div class="field-group">
+                            <label for="issue-steps" data-en="Steps to Reproduce &amp; Affected Module" data-ar="خطوات إعادة ظهور المشكلة والوحدة المتأثرة">Steps to Reproduce &amp; Affected Module</label>
+                            <textarea id="issue-steps" placeholder="1. Navigate to... 2. Enter... 3. Observe error..." data-en-placeholder="1. Navigate to... 2. Enter... 3. Observe error..." data-ar-placeholder="١. الانتقال إلى... ٢. إدخال... ٣. ملاحظة الخطأ..."></textarea>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="issue-results" data-en="Expected vs. Actual Result" data-ar="النتيجة المتوقعة مقابل الفعلية">Expected vs. Actual Result</label>
+                            <textarea id="issue-results" placeholder="Expected: ... / Actual: ..." data-en-placeholder="Expected: ... / Actual: ..." data-ar-placeholder="المتوقع: ... / الفعلي: ..."></textarea>
+                        </div>
+
+                        <div class="field-row-2">
+                            <div class="field-group">
+                                <label for="issue-workaround" data-en="Workaround Available?" data-ar="هل يتوفر حل بديل؟">Workaround Available?</label>
+                                <input id="issue-workaround" type="text" placeholder="None / Describe workaround" data-en-placeholder="None / Describe workaround" data-ar-placeholder="لا يوجد / اذكر الحل البديل">
+                            </div>
+                            <div class="field-group">
+                                <label for="issue-reporter" data-en="Reported By (Name / Role)" data-ar="مقدّم البلاغ (الاسم / الدور)">Reported By (Name / Role)</label>
+                                <input id="issue-reporter" type="text" placeholder="e.g., Finance Key User" data-en-placeholder="e.g., Finance Key User" data-ar-placeholder="مثال: المستخدم الرئيسي للمالية">
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="template-panel">
+                        <div class="template-toolbar">
+                            <span class="template-toolbar-title" data-en="Generated Issue Report" data-ar="نموذج بلاغ المشكلة المُنشأ">Generated Issue Report</span>
+                            <div class="action-row">
+                                <button type="button" class="action-btn" id="copy-issue-btn" data-en="Copy Template" data-ar="نسخ النموذج">Copy Template</button>
+                                <a class="action-btn secondary" id="issue-mailto-link" href="mailto:" data-en="Open in Email" data-ar="فتح في البريد">Open in Email</a>
+                                <button type="button" class="action-btn secondary" id="reset-issue-btn" data-en="Reset" data-ar="إعادة تعيين">Reset</button>
+                            </div>
+                        </div>
+                        <pre id="issue-template" data-i18n-ignore="true"></pre>
+                        <div class="copy-status" id="issue-copy-status" role="status" aria-live="polite"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <span data-en="Scando Integrated Solutions — Enterprise Implementation Governance" data-ar="سكاندو للحلول المتكاملة — حوكمة تنفيذ المشاريع المؤسسية">Scando Integrated Solutions — Enterprise Implementation Governance</span>
+            <div class="site-footer-links">
+                <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+                <a href="change_management_framework.html" data-en="Change Management" data-ar="إدارة التغيير">Change Management</a>
+                <a href="risk_management_framework.html" data-en="Risk Management" data-ar="إدارة المخاطر">Risk Management</a>
+            </div>
+        </footer>
     </div>
+
+    <script>
+        (function () {
+            const slaMap = {
+                Critical: {
+                    en: { label: "Critical", response: "4 Hours", resolution: "24 Hours (Requires RCA)" },
+                    ar: { label: "حرجة", response: "٤ ساعات", resolution: "٢٤ ساعة (يتطلب تحليل السبب الجذري)" }
+                },
+                High: {
+                    en: { label: "High", response: "8 Hours", resolution: "3 Working Days" },
+                    ar: { label: "عالية", response: "٨ ساعات", resolution: "٣ أيام عمل" }
+                },
+                Medium: {
+                    en: { label: "Medium", response: "24 Hours", resolution: "10 Working Days" },
+                    ar: { label: "متوسطة", response: "٢٤ ساعة", resolution: "١٠ أيام عمل" }
+                },
+                Low: {
+                    en: { label: "Low", response: "48 Hours", resolution: "Best Effort (Next Sprint)" },
+                    ar: { label: "منخفضة", response: "٤٨ ساعة", resolution: "حسب الأولوية المتاحة (الدورة القادمة)" }
+                }
+            };
+
+            const categoryLabels = {
+                Technical: { en: "Technical", ar: "تقنية" },
+                Functional: { en: "Functional", ar: "وظيفية" },
+                Data: { en: "Data", ar: "بيانات" },
+                Resource: { en: "Resource", ar: "موارد" }
+            };
+
+            const fields = {
+                title: document.getElementById("issue-title"),
+                category: document.getElementById("issue-category"),
+                priority: document.getElementById("issue-priority"),
+                steps: document.getElementById("issue-steps"),
+                results: document.getElementById("issue-results"),
+                workaround: document.getElementById("issue-workaround"),
+                reporter: document.getElementById("issue-reporter")
+            };
+
+            const bannerEl = document.getElementById("issue-sla-banner");
+            const templateEl = document.getElementById("issue-template");
+            const copyBtn = document.getElementById("copy-issue-btn");
+            const mailtoLink = document.getElementById("issue-mailto-link");
+            const resetBtn = document.getElementById("reset-issue-btn");
+            const statusEl = document.getElementById("issue-copy-status");
+
+            function renderIssueTemplate() {
+                const lang = window.currentLanguage === "ar" ? "ar" : "en";
+                const v = (el, fallback) => (el && el.value.trim() ? el.value.trim() : fallback);
+                const priorityKey = fields.priority.value in slaMap ? fields.priority.value : "High";
+                const categoryKey = fields.category.value in categoryLabels ? fields.category.value : "Technical";
+                const sla = slaMap[priorityKey][lang];
+                const cat = categoryLabels[categoryKey][lang];
+
+                if (lang === "ar") {
+                    bannerEl.textContent = `مستهدفات SLA لأولوية (${sla.label}): الاستجابة خلال ${sla.response} | المعالجة خلال ${sla.resolution}`;
+                    const subject = `بلاغ مشكلة في المشروع [${sla.label}] - ${v(fields.title, "[عنوان مختصر للمشكلة]")}`;
+                    const body = `السادة/ فريق إدارة المشروع،
+
+يرجى تسجيل المشكلة التالية وفرزها ضمن سجل مشكلات المشروع (الحالة: مستلمة):
+
+١. الفئة: ${cat}
+٢. الأولوية المبدئية: ${sla.label} (الاستجابة: ${sla.response} | المعالجة: ${sla.resolution})
+٣. خطوات إعادة ظهور المشكلة والوحدة المتأثرة:
+${v(fields.steps, "[اذكر الوحدة المتأثرة، والبيئة (UAT/الإنتاج)، والخطوات المحددة لإعادة ظهور المشكلة، وأرفق لقطات الشاشة.]")}
+
+٤. النتيجة المتوقعة مقابل النتيجة الفعلية:
+${v(fields.results, "[المتوقع: السلوك الصحيح للنظام / الفعلي: رسالة الخطأ أو النتيجة الظاهرة.]")}
+
+٥. الحل البديل المتاح:
+${v(fields.workaround, "[اذكر إن كان هناك حل بديل متاح أم لا يوجد.]")}
+
+مع التحية،
+${v(fields.reporter, "[الاسم / الدور الوظيفي]")}`;
+
+                    templateEl.textContent = `الموضوع: ${subject}\n\n${body}`;
+                    mailtoLink.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+                    return;
+                }
+
+                bannerEl.textContent = `SLA Targets (${sla.label}): Response within ${sla.response} | Resolution within ${sla.resolution}`;
+                const subject = `Project Issue Report [${sla.label}] - ${v(fields.title, "[Brief Issue Title]")}`;
+                const body = `Dear Project Management Team,
+
+Please log and triage the following project issue (Initial Status: Received):
+
+1. Category: ${cat}
+2. Tentative Priority: ${sla.label} (Target Response: ${sla.response} | Target Resolution: ${sla.resolution})
+3. Steps to Reproduce & Affected Module:
+${v(fields.steps, "[Specify affected module, environment (UAT/Production), exact steps to reproduce, and attach screenshots.]")}
+
+4. Expected vs. Actual Result:
+${v(fields.results, "[Expected: intended system behavior / Actual: observed error or output.]")}
+
+5. Workaround Available:
+${v(fields.workaround, "[State whether a temporary workaround exists or none is available.]")}
+
+Best regards,
+${v(fields.reporter, "[Your Name / Role]")}`;
+
+                templateEl.textContent = `Subject: ${subject}\n\n${body}`;
+                mailtoLink.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            }
+
+            Object.values(fields).forEach((el) => {
+                if (!el) return;
+                el.addEventListener("input", renderIssueTemplate);
+                el.addEventListener("change", renderIssueTemplate);
+            });
+
+            copyBtn.addEventListener("click", () => {
+                if (window.copyTextWithFeedback) {
+                    window.copyTextWithFeedback(templateEl.textContent, copyBtn, statusEl);
+                }
+            });
+
+            resetBtn.addEventListener("click", () => {
+                document.getElementById("issue-builder-form").reset();
+                renderIssueTemplate();
+                statusEl.textContent = window.currentLanguage === "ar" ? "تمت إعادة تعيين النموذج." : "Form reset to default placeholders.";
+                setTimeout(() => { statusEl.textContent = ""; }, 2000);
+            });
+
+            document.addEventListener("scando:languagechange", renderIssueTemplate);
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", renderIssueTemplate);
+            } else {
+                renderIssueTemplate();
+            }
+        })();
+    </script>
 </body>
 </html>

@@ -10,56 +10,48 @@
         :root {
             --primary: #047857; /* Emerald 700 */
             --secondary: #10b981; /* Emerald 500 */
+            --nav-accent: #047857;
+            --step-border: #047857;
             --dark: #1f2937;
             --light: #f9fafb;
             --border: #d1d5db;
             --bg-main: #f3f4f6;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
-        body { background-color: var(--bg-main); color: var(--dark); line-height: 1.6; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background-color: var(--bg-main); color: var(--dark); line-height: 1.6; font-family: Inter, "Segoe UI", Arial, sans-serif; }
         .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
 
-        .site-nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 12px 18px; margin-bottom: 2rem; background: white; border: 1px solid var(--border); border-radius: 8px; }
-        .brand img { display: block; width: 220px; max-width: 40vw; height: auto; }
-        .nav-links { display: flex; flex-wrap: wrap; gap: 10px 22px; }
-        .nav-links a { color: var(--primary); font-weight: 700; text-decoration: none; direction: rtl; font-family: Tahoma, Arial, sans-serif; }
-        .nav-links a:hover { color: var(--secondary); text-decoration: underline; }
-        @media (max-width: 768px) { .site-nav { align-items: flex-start; flex-direction: column; } .nav-links { gap: 8px 16px; } }
-        
-        header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 3rem 2rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-        header p { font-size: 1.1rem; opacity: 0.9; }
+        header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 2.75rem 2rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        header h1 { font-size: clamp(1.9rem, 3.5vw, 2.5rem); margin-bottom: 0.5rem; }
+        header p { font-size: 1.1rem; opacity: 0.92; }
 
         .card { background: white; border-radius: 12px; padding: 2rem; margin-bottom: 2rem; border: 1px solid var(--border); box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
-        .card h2 { color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1.5rem; }
+        .card h2 { color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 0.5rem; margin-bottom: 1.25rem; }
 
         .workflow { display: flex; flex-direction: column; gap: 1rem; margin-top: 1rem; }
         .step { display: flex; align-items: flex-start; background: #f8fafc; padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--primary); }
         .step-number { background: var(--primary); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; margin-right: 1rem; }
         .step-content h3 { margin-bottom: 0.5rem; color: var(--dark); font-size: 1.1rem; }
 
-        .email-template-container { background: #1e293b; color: #e2e8f0; padding: 1.5rem; border-radius: 8px; position: relative; margin-top: 1rem; }
-        .email-template-container pre { white-space: pre-wrap; font-family: 'Courier New', Courier, monospace; font-size: 0.95rem; }
-        .copy-btn { position: absolute; top: 1rem; right: 1rem; background: var(--secondary); color: white; border: none; padding: 0.5rem 1rem; border-radius: 4px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
-        .copy-btn:hover { background: var(--primary); }
-
         @media (max-width: 768px) {
+            .container { padding: 1rem; }
             .step { flex-direction: column; }
-            .step-number { margin-bottom: 1rem; }
+            .step-number { margin-bottom: 0.85rem; }
         }
-
-        @media print { body { background: white; } header { background: white; color: black; border-bottom: 2px solid black; box-shadow: none;} .card { box-shadow: none; border: none; break-inside: avoid; } .copy-btn { display: none; } .email-template-container { background: #f8fafc; color: black; border: 1px solid black; } }
     </style>
 </head>
 <body data-page="change">
+    <a class="skip-link" href="#main-content" data-en="Skip to main content" data-ar="تخطي إلى المحتوى الرئيسي">Skip to main content</a>
     <div class="container">
         <nav class="site-nav" aria-label="Main navigation">
-            <a class="brand" href="index.html" aria-label="Scando Integrated Solutions"><img src="Scando.png" alt="Scando Integrated Solutions"></a>
+            <a class="brand" href="index.html" aria-label="Scando Integrated Solutions" data-en-aria="Scando Integrated Solutions" data-ar-aria="سكاندو للحلول المتكاملة">
+                <img src="Scando.png" alt="Scando Integrated Solutions" data-en-alt="Scando Integrated Solutions" data-ar-alt="سكاندو للحلول المتكاملة">
+            </a>
             <div class="site-nav-controls">
                 <div class="nav-links">
                     <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
-                    <a href="change_management_framework.html" data-en="Change Management" data-ar="إدارة التغيير">Change Management</a>
+                    <a href="change_management_framework.html" aria-current="page" data-en="Change Management" data-ar="إدارة التغيير">Change Management</a>
                     <a href="issue_management_framework.html" data-en="Issue Management" data-ar="إدارة المشكلات">Issue Management</a>
                     <a href="risk_management_framework.html" data-en="Risk Management" data-ar="إدارة المخاطر">Risk Management</a>
                 </div>
@@ -69,129 +61,259 @@
                 </div>
             </div>
         </nav>
+
         <header>
-            <h1>Change Management Framework</h1>
-            <p>Controlling Scope, Schedule, and Budget | Standard Implementation Methodology</p>
+            <div class="header-bar">
+                <div class="header-copy">
+                    <h1>Change Management Framework</h1>
+                    <p>Controlling Scope, Schedule, and Budget | Standard Implementation Methodology</p>
+                </div>
+                <button type="button" class="print-btn" onclick="window.print()" data-en="🖨️ Print / Save PDF" data-ar="🖨️ طباعة / حفظ PDF">🖨️ Print / Save PDF</button>
+            </div>
         </header>
 
-        <div class="card">
-            <h2>1. Introduction & Scope Control</h2>
-            <p>During any enterprise software implementation, deviations from the initially approved scope (Blueprint/Requirements) are inevitable. However, <strong>uncontrolled changes (Scope Creep) are a primary cause of project failure, delays, and budget overruns.</strong> This framework defines a strict, standardized process for how changes are requested, assessed by the technical team, priced, and formally approved. <em>No changes will be implemented in the system without an approved Change Request (CR) flowing through this exact procedure.</em></p>
-        </div>
+        <main id="main-content">
+            <div class="card">
+                <h2>1. Introduction & Scope Control</h2>
+                <p>During any enterprise software implementation, deviations from the initially approved scope (Blueprint/Requirements) are inevitable. However, <strong>uncontrolled changes (Scope Creep) are a primary cause of project failure, delays, and budget overruns.</strong> This framework defines a strict, standardized process for how changes are requested, assessed by the technical team, priced, and formally approved. <em>No changes will be implemented in the system without an approved Change Request (CR) flowing through this exact procedure.</em></p>
+            </div>
 
-        <div class="card">
-            <h2>2. Change Execution Workflow & SLAs</h2>
-            <p>To ensure swift but controlled decision-making, all changes must strictly adhere to the following procedural workflow:</p>
-            
-            <div class="workflow">
-                <div class="step">
-                    <div class="step-number">1</div>
-                    <div class="step-content">
-                        <h3>Submission of Change Request (Originator)</h3>
-                        <p>The Client or Project Stakeholder identifies a new requirement and submits a formal Change Request using the standard email template (provided below) to the Project Manager and Technical Team.</p>
-                    </div>
-                </div>
-                <div class="step">
-                    <div class="step-number">2</div>
-                    <div class="step-content">
-                        <h3>Impact Assessment (Technical Team)</h3>
-                        <p><strong>SLA: 5 Working Days</strong><br>The Technical Team receives the request and analyzes the technical feasibility, system architecture impact, required effort, and budget implications. They document this in an Impact Assessment and determine the cost.</p>
-                    </div>
-                </div>
-                <div class="step">
-                    <div class="step-content">
-                        <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
-                            <div class="step-number" style="margin-right: 1rem;">3</div>
-                            <h3>Submission for Approval (To Client PM / Sponsor)</h3>
+            <div class="card">
+                <h2>2. Change Execution Workflow & SLAs</h2>
+                <p>To ensure swift but controlled decision-making, all changes must strictly adhere to the following procedural workflow:</p>
+
+                <div class="workflow">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Submission of Change Request (Originator)</h3>
+                            <p>The Client or Project Stakeholder identifies a new requirement and submits a formal Change Request using the standard email template (provided below) to the Project Manager and Technical Team.</p>
                         </div>
-                        <p>The Technical Team sends the completed Impact Assessment, including the revised budget and schedule implications, to the Client Project Manager and/or Project Sponsor for review.</p>
                     </div>
-                </div>
-                <div class="step">
-                    <div class="step-number">4</div>
-                    <div class="step-content">
-                        <h3>Approval and Acceptance (Client PM / Sponsor)</h3>
-                        <p>The Client PM or Sponsor reviews the budget and schedule impact. If accepted, they must <strong>reply to the Technical Team's impact assessment email</strong> with a formal written acceptance/approval.</p>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Impact Assessment (Technical Team)</h3>
+                            <p><strong>SLA: 5 Working Days</strong><br>The Technical Team receives the request and analyzes the technical feasibility, system architecture impact, required effort, and budget implications. They document this in an Impact Assessment and determine the cost.</p>
+                        </div>
                     </div>
-                </div>
-                <div class="step">
-                    <div class="step-number">5</div>
-                    <div class="step-content">
-                        <h3>Charter & Plan Update (Implementation Project Manager)</h3>
-                        <p>Once the approval email is confirmed, it is forwarded to the Implementation Project Manager. The Project Manager formally updates the Project Charter, the Master Project Plan, and the Budget to baseline the new scope.</p>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Submission for Approval (To Client PM / Sponsor)</h3>
+                            <p>The Technical Team sends the completed Impact Assessment, including the revised budget and schedule implications, to the Client Project Manager and/or Project Sponsor for review.</p>
+                        </div>
                     </div>
-                </div>
-                <div class="step">
-                    <div class="step-number">6</div>
-                    <div class="step-content">
-                        <h3>Execution & Validation</h3>
-                        <p>The Technical Team executes the change in the system. The new feature/change is then validated by the client during standard User Acceptance Testing (UAT).</p>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Approval and Acceptance (Client PM / Sponsor)</h3>
+                            <p>The Client PM or Sponsor reviews the budget and schedule impact. If accepted, they must <strong>reply to the Technical Team's impact assessment email</strong> with a formal written acceptance/approval.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Charter & Plan Update (Implementation Project Manager)</h3>
+                            <p>Once the approval email is confirmed, it is forwarded to the Implementation Project Manager. The Project Manager formally updates the Project Charter, the Master Project Plan, and the Budget to baseline the new scope.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <h3>Execution & Validation</h3>
+                            <p>The Technical Team executes the change in the system. The new feature/change is then validated by the client during standard User Acceptance Testing (UAT).</p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <div class="card">
-            <h2>3. Change Request (CR) Email Form</h2>
-            <p>To initiate step 1 of the workflow, please copy the template below, fill in the bracketed information, and email it to the Technical Team and Project Manager.</p>
-            
-            <div class="email-template-container">
-                <button class="copy-btn" onclick="copyTemplate()">Copy Template</button>
-                <pre id="email-template">Subject: Project Change Request - [Brief Title of the Change]
+            <div class="card">
+                <h2>3. Change Request (CR) Email Form</h2>
+                <p>To initiate step 1 of the workflow, fill in the interactive form below (or leave fields blank to keep placeholders), then copy the generated template or open it directly in your email app.</p>
 
-Dear Technical Team & Project Management,
+                <div class="builder-layout">
+                    <form class="builder-form" id="cr-builder-form" onsubmit="return false;">
+                        <p class="builder-form-title" data-en="Interactive Change Request Builder" data-ar="منشئ طلب التغيير التفاعلي">Interactive Change Request Builder</p>
+
+                        <div class="field-group">
+                            <label for="cr-title" data-en="Brief Title of the Change" data-ar="عنوان مختصر للتغيير">Brief Title of the Change</label>
+                            <input id="cr-title" type="text" placeholder="e.g., PO Multi-Level Approval Workflow" data-en-placeholder="e.g., PO Multi-Level Approval Workflow" data-ar-placeholder="مثال: مسار موافقات متعدد المستويات لأوامر الشراء">
+                        </div>
+
+                        <div class="field-group">
+                            <label for="cr-description" data-en="1. Description of Change" data-ar="١. وصف التغيير">1. Description of Change</label>
+                            <textarea id="cr-description" placeholder="Explain the new requirement or scope modification in detail..." data-en-placeholder="Explain the new requirement or scope modification in detail..." data-ar-placeholder="اشرح المتطلب الجديد أو التعديل المطلوب على النطاق بالتفصيل..."></textarea>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="cr-justification" data-en="2. Business Justification" data-ar="٢. المبرر التجاري">2. Business Justification</label>
+                            <textarea id="cr-justification" placeholder="Why is standard functionality insufficient, and what is the business value/ROI?" data-en-placeholder="Why is standard functionality insufficient, and what is the business value/ROI?" data-ar-placeholder="لماذا لا تكفي الوظائف القياسية؟ وما القيمة أو العائد التجاري المتوقع؟"></textarea>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="cr-alternatives" data-en="3. Alternatives Considered" data-ar="٣. البدائل التي دُرست">3. Alternatives Considered</label>
+                            <input id="cr-alternatives" type="text" placeholder="Any manual workarounds or interim options?" data-en-placeholder="Any manual workarounds or interim options?" data-ar-placeholder="هل توجد بدائل يدوية أو حلول مؤقتة؟">
+                        </div>
+
+                        <div class="field-group">
+                            <label for="cr-urgency" data-en="4. Urgency / Target Phase" data-ar="٤. درجة الاستعجال / المرحلة المستهدفة">4. Urgency / Target Phase</label>
+                            <input id="cr-urgency" type="text" placeholder="e.g., Prior to UAT sign-off" data-en-placeholder="e.g., Prior to UAT sign-off" data-ar-placeholder="مثال: قبل اعتماد اختبار قبول المستخدم (UAT)">
+                        </div>
+
+                        <div class="field-row-2">
+                            <div class="field-group">
+                                <label for="cr-name" data-en="Your Name / Title" data-ar="الاسم والمسمى الوظيفي">Your Name / Title</label>
+                                <input id="cr-name" type="text" placeholder="Name &amp; Role" data-en-placeholder="Name &amp; Role" data-ar-placeholder="الاسم والمسمى الوظيفي">
+                            </div>
+                            <div class="field-group">
+                                <label for="cr-org" data-en="Client Organization" data-ar="جهة العميل">Client Organization</label>
+                                <input id="cr-org" type="text" placeholder="Organization Name" data-en-placeholder="Organization Name" data-ar-placeholder="اسم الجهة أو الشركة">
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="template-panel">
+                        <div class="template-toolbar">
+                            <span class="template-toolbar-title" data-en="Generated Email Template" data-ar="نموذج البريد الإلكتروني المُنشأ">Generated Email Template</span>
+                            <div class="action-row">
+                                <button type="button" class="action-btn" id="copy-cr-btn" data-en="Copy Template" data-ar="نسخ النموذج">Copy Template</button>
+                                <a class="action-btn secondary" id="cr-mailto-link" href="mailto:" data-en="Open in Email" data-ar="فتح في البريد">Open in Email</a>
+                                <button type="button" class="action-btn secondary" id="reset-cr-btn" data-en="Reset" data-ar="إعادة تعيين">Reset</button>
+                            </div>
+                        </div>
+                        <pre id="email-template" data-i18n-ignore="true"></pre>
+                        <div class="copy-status" id="cr-copy-status" role="status" aria-live="polite"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <span data-en="Scando Integrated Solutions — Enterprise Implementation Governance" data-ar="سكاندو للحلول المتكاملة — حوكمة تنفيذ المشاريع المؤسسية">Scando Integrated Solutions — Enterprise Implementation Governance</span>
+            <div class="site-footer-links">
+                <a href="index.html" data-en="Home" data-ar="الرئيسية">Home</a>
+                <a href="issue_management_framework.html" data-en="Issue Management" data-ar="إدارة المشكلات">Issue Management</a>
+                <a href="risk_management_framework.html" data-en="Risk Management" data-ar="إدارة المخاطر">Risk Management</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            const fields = {
+                title: document.getElementById("cr-title"),
+                description: document.getElementById("cr-description"),
+                justification: document.getElementById("cr-justification"),
+                alternatives: document.getElementById("cr-alternatives"),
+                urgency: document.getElementById("cr-urgency"),
+                name: document.getElementById("cr-name"),
+                org: document.getElementById("cr-org")
+            };
+
+            const templateEl = document.getElementById("email-template");
+            const copyBtn = document.getElementById("copy-cr-btn");
+            const mailtoLink = document.getElementById("cr-mailto-link");
+            const resetBtn = document.getElementById("reset-cr-btn");
+            const statusEl = document.getElementById("cr-copy-status");
+
+            function buildTemplate(lang) {
+                const v = (el, fallback) => (el && el.value.trim() ? el.value.trim() : fallback);
+
+                if (lang === "ar") {
+                    const subject = `طلب تغيير في المشروع - ${v(fields.title, "[عنوان مختصر للتغيير]")}`;
+                    const body = `السادة/ الفريق الفني وإدارة المشروع،
+
+نرجو مراجعة طلب التغيير التالي وتقييم أثره:
+
+١. وصف التغيير:
+${v(fields.description, '[اشرح المتطلب الجديد أو التعديل المطلوب على النطاق الحالي بالتفصيل. مثال: "إضافة مسار موافقات متعدد المستويات لأوامر الشراء التي تتجاوز قيمتها ٥٠٬٠٠٠ دولار."]')}
+
+٢. المبرر التجاري:
+${v(fields.justification, "[لماذا لا تكفي الوظائف القياسية أو النطاق المتفق عليه مسبقًا؟ وما القيمة التجارية أو العائد المتوقع من هذا التغيير؟]")}
+
+٣. البدائل التي دُرست:
+${v(fields.alternatives, '[هل توجد بدائل يدوية في حال عدم الموافقة؟ مثال: "يمكن متابعة ذلك في Excel، لكنه يزيد مخاطر التدقيق."]')}
+
+٤. درجة الاستعجال والمرحلة المستهدفة:
+${v(fields.urgency, '[متى نحتاج إلى هذا التغيير؟ مثال: "يجب تضمينه قبل اعتماد اختبار قبول المستخدم (UAT)."]')}
+
+يرجى تزويدنا بتقييم الأثر، بما يشمل الأثر على الميزانية والجدول الزمني، خلال مدة اتفاقية مستوى الخدمة القياسية البالغة ٥ أيام عمل.
+
+مع خالص التحية،
+
+${v(fields.name, "[الاسم والمسمى الوظيفي]")}
+${v(fields.org, "[جهة العميل]")}`;
+
+                    return {
+                        subject,
+                        body,
+                        fullText: `الموضوع: ${subject}\n\n${body}`
+                    };
+                }
+
+                const subject = `Project Change Request - ${v(fields.title, "[Brief Title of the Change]")}`;
+                const body = `Dear Technical Team & Project Management,
 
 Please review the following Change Request for impact assessment:
 
 1. Description of Change:
-[Provide a detailed explanation of the new requirement or the change to existing scope. E.g., "Add a multi-level approval workflow for Purchase Orders exceeding $50,000."]
+${v(fields.description, '[Provide a detailed explanation of the new requirement or the change to existing scope. E.g., "Add a multi-level approval workflow for Purchase Orders exceeding $50,000."]')}
 
 2. Business Justification:
-[Explain why the standard functionality or previously agreed scope is insufficient. What is the business value/ROI of this change?]
+${v(fields.justification, "[Explain why the standard functionality or previously agreed scope is insufficient. What is the business value/ROI of this change?]")}
 
 3. Alternatives Considered:
-[Are there any manual workarounds if this change is rejected? E.g., "We can track this in Excel, but it increases audit risk."]
+${v(fields.alternatives, '[Are there any manual workarounds if this change is rejected? E.g., "We can track this in Excel, but it increases audit risk."]')}
 
 4. Urgency/Target Phase:
-[When is this change required by? E.g., "Must be included prior to UAT sign-off."]
+${v(fields.urgency, '[When is this change required by? E.g., "Must be included prior to UAT sign-off."]')}
 
 Please provide the Impact Assessment, including budget and schedule implications, within the standard 5-working-day SLA.
 
 Best regards,
 
-[Your Name/Title]
-[Client Organization]
-                </pre>
-            </div>
-        </div>
+${v(fields.name, "[Your Name/Title]")}
+${v(fields.org, "[Client Organization]")}`;
 
-    </div>
-
-    <script>
-        function copyTemplate() {
-            const templateText = document.getElementById('email-template').innerText;
-            
-            // Create a temporary textarea to execute the copy command
-            const textArea = document.createElement("textarea");
-            textArea.value = templateText;
-            document.body.appendChild(textArea);
-            textArea.select();
-            
-            try {
-                document.execCommand('copy');
-                const btn = document.querySelector('.copy-btn');
-                btn.innerText = window.currentLanguage === 'ar' ? 'تم النسخ' : 'Copied!';
-                btn.style.backgroundColor = '#059669'; // Darker emerald
-                setTimeout(() => {
-                    btn.innerText = window.currentLanguage === 'ar' ? 'نسخ النموذج' : 'Copy Template';
-                    btn.style.backgroundColor = 'var(--secondary)';
-                }, 2000);
-            } catch (err) {
-                console.error('Failed to copy text', err);
+                return {
+                    subject,
+                    body,
+                    fullText: `Subject: ${subject}\n\n${body}`
+                };
             }
-            
-            document.body.removeChild(textArea);
-        }
+
+            function renderTemplate() {
+                const lang = window.currentLanguage === "ar" ? "ar" : "en";
+                const { subject, body, fullText } = buildTemplate(lang);
+                templateEl.textContent = fullText;
+                mailtoLink.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+            }
+
+            Object.values(fields).forEach((el) => {
+                if (el) el.addEventListener("input", renderTemplate);
+            });
+
+            copyBtn.addEventListener("click", () => {
+                if (window.copyTextWithFeedback) {
+                    window.copyTextWithFeedback(templateEl.textContent, copyBtn, statusEl);
+                }
+            });
+
+            resetBtn.addEventListener("click", () => {
+                document.getElementById("cr-builder-form").reset();
+                renderTemplate();
+                statusEl.textContent = window.currentLanguage === "ar" ? "تمت إعادة تعيين النموذج." : "Form reset to default placeholders.";
+                setTimeout(() => { statusEl.textContent = ""; }, 2000);
+            });
+
+            document.addEventListener("scando:languagechange", renderTemplate);
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", renderTemplate);
+            } else {
+                renderTemplate();
+            }
+        })();
     </script>
 </body>
 </html>
